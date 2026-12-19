@@ -476,7 +476,56 @@ const letrasEmbutidas = {
     ],
   ],
 };
-function reproduzirFaixa(faixa) {
+const audio = document.getElementById("audio");
+const musicOverlay = document.getElementById("musicOverlay");
+const bigDisc = document.getElementById("bigDisc");
+const playerImage = document.getElementById("playerImage");
+const playerTitle = document.getElementById("playerTitle");
+const playerText = document.getElementById("playerText");
+const lyricPrev = document.getElementById("lyricPrev");
+const lyricCurrent = document.getElementById("lyricCurrent");
+const lyricNext = document.getElementById("lyricNext");
+
+let faixaAtual = null;
+let letraAtual = [];
+let linhaAtualIndice = -1;
+let fadeInterval = null;
+
+function atualizarLetras(tempoAtual) {
+  if (!letraAtual.length) {
+    if (lyricPrev) lyricPrev.textContent = "";
+    if (lyricCurrent) lyricCurrent.textContent = "♪ ♪ ♪";
+    if (lyricNext) lyricNext.textContent = "";
+    return;
+  }
+
+  let indice = -1;
+  for (let i = 0; i < letraAtual.length; i++) {
+    if (tempoAtual >= letraAtual[i].tempo) {
+      indice = i;
+    } else {
+      break;
+    }
+  }
+
+  if (indice === linhaAtualIndice) return;
+  linhaAtualIndice = indice;
+
+  if (lyricPrev) {
+    lyricPrev.textContent = indice > 0 ? letraAtual[indice - 1].texto : "";
+  }
+  if (lyricCurrent) {
+    lyricCurrent.textContent = indice >= 0 ? letraAtual[indice].texto : "♪ ♪ ♪";
+  }
+  if (lyricNext) {
+    lyricNext.textContent =
+      indice >= 0 && indice < letraAtual.length - 1
+        ? letraAtual[indice + 1].texto
+        : "";
+  }
+}
+
+function reproduzirFaixa(faixa, letras = [], cardEl = null) {
   if (!faixa) return;
 
   if (fadeInterval) {
@@ -484,9 +533,28 @@ function reproduzirFaixa(faixa) {
     fadeInterval = null;
   }
 
+  document.querySelectorAll(".music-card.active").forEach((c) => {
+    c.classList.remove("active");
+  });
+  if (cardEl) cardEl.classList.add("active");
+
   faixaAtual = faixa;
+  letraAtual = Array.isArray(letras) ? letras : [];
   linhaAtualIndice = -1;
 
+  if (playerImage) {
+    playerImage.src = faixa.capa;
+    playerImage.alt = faixa.titulo || "Capa da música";
+  }
+  if (playerTitle) playerTitle.textContent = faixa.titulo || "";
+  if (playerText) playerText.textContent = faixa.mensagem || "";
+
+  atualizarLetras(0);
+
+  if (musicOverlay) musicOverlay.classList.add("active");
+  if (bigDisc) bigDisc.classList.remove("paused");
+
+  if (!audio) return;
   audio.pause();
   audio.currentTime = 0;
   audio.src = faixa.musica;
@@ -510,11 +578,6 @@ function abrirMusica(indice) {
   const letras = letrasEmbutidas.meses?.[indice] || faixa?.letra || [];
   const card = document.querySelectorAll("#aba-meses .music-card")[indice] || null;
 
-  document.querySelectorAll(".music-card.active").forEach((c) => {
-    c.classList.remove("active");
-  });
-  if (card) card.classList.add("active");
-
   reproduzirFaixa(faixa, letras, card);
 }
 
@@ -522,11 +585,6 @@ function abrirMusicaExtra(indice = 0) {
   const faixa = catalogo.extra[indice];
   const letras = letrasEmbutidas.extra?.[indice] || faixa?.letra || [];
   const card = document.querySelectorAll("#aba-extra .music-card")[indice] || null;
-
-  document.querySelectorAll(".music-card.active").forEach((c) => {
-    c.classList.remove("active");
-  });
-  if (card) card.classList.add("active");
 
   reproduzirFaixa(faixa, letras, card);
 }
@@ -541,13 +599,29 @@ function fecharMusica() {
     c.classList.remove("active");
   });
 
-  musicOverlay.classList.remove("active");
-  audio.pause();
-  audio.currentTime = 0;
+  if (musicOverlay) musicOverlay.classList.remove("active");
+  if (audio) {
+    audio.pause();
+    audio.currentTime = 0;
+  }
   faixaAtual = null;
+  letraAtual = [];
   linhaAtualIndice = -1;
 }
 
+if (audio) {
+  audio.addEventListener("timeupdate", () => {
+    atualizarLetras(audio.currentTime);
+  });
+
+  audio.addEventListener("pause", () => {
+    if (bigDisc) bigDisc.classList.add("paused");
+  });
+
+  audio.addEventListener("play", () => {
+    if (bigDisc) bigDisc.classList.remove("paused");
+  });
+}
 
 function mostrarAba(aba) {
   const abaMeses = document.getElementById("aba-meses");
