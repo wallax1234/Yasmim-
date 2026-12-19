@@ -1,0 +1,734 @@
+/* =====================================
+   PROJETO YASMIM ❤️
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #09090f;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Bloqueia rolagem enquanto estiver na tela inicial */
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* =====================================
+   HERO (TELA INICIAL)
+===================================== */
+
+.hero {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  background: radial-gradient(circle at top, #1a1a30, #09090f 70%);
+}
+
+.hero-content {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.heart {
+  font-size: 70px;
+  animation: pulse 2s infinite;
+}
+
+.hero h1 {
+  margin-top: 15px;
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+#typing {
+  margin-top: 20px;
+  font-size: 22px;
+  color: #d5d5d5;
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#startBtn {
+  margin-top: 40px;
+  padding: 18px 45px;
+  border: none;
+  border-radius: 50px;
+  background: #ff4f87;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  transition: 0.35s;
+  box-shadow: 0 0 35px rgba(255, 79, 135, 0.35);
+}
+
+#startBtn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 0 60px rgba(255, 79, 135, 0.7);
+}
+
+/* =====================================
+   CAPÍTULO I & CONTADOR
+===================================== */
+
+.chapter {
+  min-height: 100vh;
+  background: #11131c;
+  padding: 100px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.chapter h2 {
+  color: #ff4f87;
+  font-size: 20px;
+}
+
+.chapter h3 {
+  margin-top: 10px;
+  font-size: 42px;
+}
+
+.photo {
+  width: 330px;
+  border-radius: 25px;
+  margin-top: 40px;
+  box-shadow: 0 0 40px rgba(255, 79, 135, 0.2);
+}
+
+.counter {
+  margin-top: 45px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  width: 120px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.card span {
+  display: block;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.card small {
+  color: #cfcfcf;
+}
+
+.text {
+  margin-top: 45px;
+  max-width: 700px;
+  line-height: 34px;
+  color: #dddddd;
+  font-size: 20px;
+}
+
+/* =====================================
+   CARTINHAS ("ABRA QUANDO...")
+===================================== */
+
+.letters-section {
+  padding: 100px 20px;
+  background: #09090f;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.letters-section h2 {
+  font-size: 42px;
+  color: #ff4f87;
+}
+
+.section-subtitle {
+  margin-top: 12px;
+  margin-bottom: 50px;
+  color: #cfcfcf;
+  font-size: 16px;
+}
+
+.letters-grid {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+}
+
+.letter-card {
+  background: #161722;
+  border: 1px solid rgba(255, 79, 135, 0.2);
+  border-radius: 20px;
+  padding: 28px 20px;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  transition: 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.letter-card:hover {
+  transform: translateY(-6px);
+  border-color: #ff4f87;
+  box-shadow: 0 10px 30px rgba(255, 79, 135, 0.2);
+}
+
+.letter-icon {
+  font-size: 34px;
+}
+
+.letter-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.letter-card p {
+  font-size: 13px;
+  color: #ff85ad;
+}
+
+.letter-modal-box {
+  max-width: 440px;
+  background: #161722;
+  padding: 32px 26px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 79, 135, 0.35);
+}
+
+.letter-badge {
+  font-size: 38px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.letter-modal-box h3 {
+  color: #ff4f87;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.letter-modal-box p {
+  line-height: 28px;
+  font-size: 16px;
+}
+
+/* =====================================
+   ESTRELAS
+===================================== */
+
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float linear infinite;
+}
+
+/* =====================================
+   GALERIA POLAROID & MODAIS
+===================================== */
+
+.gallery {
+  padding: 100px 20px;
+  background: #0c0d14;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.gallery h2 {
+  font-size: 42px;
+  color: #ff4f87;
+  margin-bottom: 60px;
+}
+
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.photo-card {
+  width: 220px;
+  background: #161722;
+  padding: 15px;
+  border-radius: 18px;
+  cursor: pointer;
+  transform: rotate(var(--r, 0deg));
+  transition: 0.3s;
+}
+
+.photo-card:hover {
+  transform: scale(1.05) rotate(0deg);
+}
+
+.photo-card img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.photo-card p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #dddddd;
+}
+
+.photo-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.4s ease;
+  z-index: 999;
+  padding: 20px;
+}
+
+.photo-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.modal-content {
+  transform: scale(0.75);
+  opacity: 0;
+  transition: 0.35s ease;
+  text-align: center;
+}
+
+.photo-modal.active .modal-content {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.modal-content img {
+  width: 320px;
+  max-width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 0 40px rgba(255, 79, 135, 0.3);
+}
+
+.modal-content p {
+  margin-top: 15px;
+  color: #ffffff;
+}
+
+.close-btn {
+  margin-top: 22px;
+  padding: 11px 28px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: #ff4f87;
+  color: #ffffff;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =====================================
+   MÚSICAS & VINIL (HORIZONTAL E MENORES)
+===================================== */
+
+.music-section {
+  text-align: center;
+  padding: 100px 20px;
+  background: #09090f;
+  position: relative;
+  z-index: 1;
+}
+
+.music-section h2 {
+  font-size: 42px;
+  color: #ff4f87;
+}
+
+.music-tabs {
+  display: inline-flex;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #161722;
+  border: 1px solid rgba(255, 79, 135, 0.25);
+  margin-bottom: 36px;
+}
+
+.music-tab {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 24px;
+  background: transparent;
+  color: #e6dce3;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.music-tab.ativa {
+  background: #ff4f87;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 79, 135, 0.35);
+}
+
+.music-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+}
+
+.music-list[hidden],
+.music-extra-wrap[hidden] {
+  display: none !important;
+}
+
+.music-list-extra {
+  margin-bottom: 14px;
+}
+
+.extra-label {
+  color: #ff85ad;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.music-card {
+  width: 155px;
+  height: 112px;
+  position: relative;
+  cursor: pointer;
+}
+
+.music-card img {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 10px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.45);
+}
+
+.vinyl {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    #111111 0px,
+    #111111 2px,
+    #222222 4px
+  );
+  position: absolute;
+  left: 12px;
+  top: 0;
+  z-index: 1;
+  transform: translateX(0);
+  transition: 0.45s ease;
+}
+
+.music-card:hover .vinyl,
+.music-card:active .vinyl {
+  transform: translateX(44px);
+}
+
+.vinyl-center {
+  width: 24px;
+  height: 24px;
+  background: #d63384;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#musicOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.4s;
+  z-index: 9999;
+  padding: 20px;
+}
+
+#musicOverlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.music-player {
+  text-align: center;
+  color: #ffffff;
+  width: 100%;
+  max-width: 400px;
+}
+
+.big-vinyl {
+  width: 210px;
+  height: 210px;
+  margin: 0 auto 18px;
+  position: relative;
+}
+
+.big-disc {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    #111111 0px,
+    #111111 4px,
+    #242424 7px
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  animation: girar 4s linear infinite;
+  box-shadow: 0 0 35px rgba(255, 79, 135, 0.25);
+}
+
+#playerImage {
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff4f87;
+}
+
+.big-center {
+  width: 20px;
+  height: 20px;
+  background: #09090f;
+  border: 2px solid #ff4f87;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#playerTitle {
+  font-size: 22px;
+  color: #ff4f87;
+  margin-bottom: 4px;
+}
+
+#playerText {
+  font-size: 13px;
+  color: #bdbdbd;
+  margin-bottom: 18px;
+}
+
+/* =====================================
+   LETRA SINCRONIZADA (ESTILO STORIES)
+===================================== */
+
+.lyrics-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 79, 135, 0.22);
+  border-radius: 20px;
+  padding: 18px 16px;
+  min-height: 135px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.lyric-line {
+  transition: all 0.35s ease;
+  line-height: 1.35;
+}
+
+.lyric-line.prev {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.38);
+  transform: translateY(-2px);
+}
+
+.lyric-line.current {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(255, 79, 135, 0.55);
+  animation: subirLetra 0.35s ease;
+}
+
+.lyric-line.next {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.3);
+  transform: translateY(2px);
+}
+
+@keyframes subirLetra {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =====================================
+   ANIMAÇÕES & RESPONSIVO
+===================================== */
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-120vh);
+  }
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 50px;
+  }
+
+  #typing {
+    font-size: 18px;
+  }
+
+  .chapter h3,
+  .letters-section h2,
+  .gallery h2,
+  .music-section h2 {
+    font-size: 32px;
+  }
+
+  .photo {
+    width: 90%;
+  }
+
+  .card {
+    width: 90px;
+  }
+
+  .card span {
+    font-size: 28px;
+  }
+
+  #startBtn {
+    width: 90%;
+    max-width: 320px;
+  }
+
+  .music-list {
+    gap: 18px;
+  }
+
+  .music-card {
+    width: 132px;
+    height: 98px;
+  }
+
+  .music-card img,
+  .vinyl {
+    width: 98px;
+    height: 98px;
+  }
+
+  .music-card:hover .vinyl,
+  .music-card:active .vinyl {
+    transform: translateX(34px);
+  }
+}
