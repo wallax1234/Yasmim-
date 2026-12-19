@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Yasmim ❤️</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="locked">
+    <!-- Fundo de estrelas -->
+    <div id="stars"></div>
+
+    <!-- INTRODUÇÃO -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <div class="heart">❤️</div>
+        <h1>Yasmim</h1>
+        <p id="typing"></p>
+        <button id="startBtn" type="button">Começar nossa história</button>
+      </div>
+    </section>
+
+    <!-- PRIMEIRO CAPÍTULO -->
+    <section class="chapter" id="chapter">
+      <h2>Capítulo I</h2>
+      <h3>O começo de tudo ❤️</h3>
+
+      <img src="imagens/dia dos namorados.jpg" alt="Nós dois" class="photo" />
+
+      <div class="counter">
+        <div class="card">
+          <span id="days">0</span>
+          <small>Dias</small>
+        </div>
+
+        <div class="card">
+          <span id="hours">0</span>
+          <small>Horas</small>
+        </div>
+
+        <div class="card">
+          <span id="minutes">0</span>
+          <small>Minutos</small>
+        </div>
+
+        <div class="card">
+          <span id="seconds">0</span>
+          <small>Segundos</small>
+        </div>
+      </div>
+
+      <p class="text">
+        Seis meses ao seu lado e cada segundo contigo ainda me faz sorrir como no primeiro dia ❤️
+      </p>
+    </section>
+
+    <!-- CARTINHAS INTERATIVAS -->
+    <section class="letters-section" id="letters">
+      <h2>💌 Abra quando...</h2>
+      <p class="section-subtitle">
+        Escolha uma cartinha para abrir quando você quiser ler algo especial 💖
+      </p>
+
+      <div class="letters-grid">
+        <button class="letter-card" type="button" onclick="abrirCarta(0)">
+          <span class="letter-icon">🌙</span>
+          <h3>...estiver com saudade</h3>
+          <p>Toque para abrir</p>
+        </button>
+
+        <button class="letter-card" type="button" onclick="abrirCarta(1)">
+          <span class="letter-icon">✨</span>
+          <h3>...precisar sorrir</h3>
+          <p>Toque para abrir</p>
+        </button>
+
+        <button class="letter-card" type="button" onclick="abrirCarta(2)">
+          <span class="letter-icon">🌧️</span>
+          <h3>...tiver um dia difícil</h3>
+          <p>Toque para abrir</p>
+        </button>
+
+        <button class="letter-card" type="button" onclick="abrirCarta(3)">
+          <span class="letter-icon">💍</span>
+          <h3>...pensar no nosso futuro</h3>
+          <p>Toque para abrir</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- MODAL DAS CARTINHAS -->
+    <div id="letterModal" class="photo-modal" onclick="fecharCarta(event)">
+      <div class="modal-content letter-modal-box">
+        <span id="letterBadge" class="letter-badge">💌</span>
+        <h3 id="letterTitle"></h3>
+        <p id="letterBody"></p>
+        <button class="close-btn" type="button" onclick="fecharCarta(event)">
+          Fechar ✖
+        </button>
+      </div>
+    </div>
+
+    <!-- GALERIA DE MOMENTOS -->
+    <section class="gallery" id="gallery">
+      <h2>Galeria de Momentos 📸</h2>
+
+      <div class="gallery-grid">
+        <div class="photo-card" style="--r: -2deg" onclick="openPhoto(this)">
+          <img src="imagens/hello kity.jpg" alt="Nosso primeiro momento" />
+          <p>Nosso primeiro momento ❤️</p>
+        </div>
+
+        <div class="photo-card" style="--r: 2deg" onclick="openPhoto(this)">
+          <img src="imagens/foto2.jpg" alt="Um dia especial" />
+          <p>Um dia especial ✨</p>
+        </div>
+
+        <div class="photo-card" style="--r: -1.5deg" onclick="openPhoto(this)">
+          <img src="imagens/moes.jpg" alt="Memória inesquecível" />
+          <p>Memória inesquecível 💖</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL DE FOTOS -->
+    <div id="photoModal" class="photo-modal" onclick="closePhoto(event)">
+      <div class="modal-content">
+        <img id="modalImg" src="" alt="Foto ampliada" />
+        <p id="modalText"></p>
+        <button class="close-btn" type="button" onclick="closePhoto(event)">
+          Fechar ✖
+        </button>
+      </div>
+    </div>
+
+    <!-- MÚSICAS (6 DISCOS + ABA EXTRA) -->
+    <section class="music-section" id="musicSection">
+      <h2 id="musicTitle">🎵 6 Músicas pros Nossos 6 Meses</h2>
+      <p id="musicSubtitle" class="section-subtitle">
+        Cada disco guarda um pedacinho da nossa história ❤️
+      </p>
+
+      <div class="music-tabs" role="tablist" aria-label="Categorias de músicas">
+        <button
+          type="button"
+          class="music-tab ativa"
+          data-aba="meses"
+          onclick="mostrarAba('meses')"
+        >
+          Meses
+        </button>
+        <button
+          type="button"
+          class="music-tab"
+          data-aba="extra"
+          onclick="mostrarAba('extra')"
+        >
+          Extra
+        </button>
+      </div>
+
+      <div id="aba-meses" class="music-list">
+        <div class="music-card" onclick="abrirMusica(0)">
+          <div class="vinyl">
+            <div class="vinyl-center"></div>
+          </div>
+          <img src="capas/capa1.jpg" alt="Capa música 1" />
+        </div>
+
+        <div class="music-card" onclick="abrirMusica(1)">
+          <div class="vinyl">
+            <div class="vinyl-center"></div>
+          </div>
+          <img src="capas/capa2.jpg" alt="Capa música 2" />
+        </div>
+
+        <div class="music-card" onclick="abrirMusica(2)">
+          <div class="vinyl">
+            <div class="vinyl-center"></div>
+          </div>
+          <img src="capas/capa3.jpg" alt="Capa música 3" />
+        </div>
+
+        <div class="music-card" onclick="abrirMusica(3)">
+          <div class="vinyl">
+            <div class="vinyl-center"></div>
+          </div>
+          <img src="capas/capa4.jpg" alt="Capa música 4" />
+        </div>
+
+        <div class="music-card" onclick="abrirMusica(4)">
+          <div class="vinyl">
+            <div class="vinyl-center"></div>
+          </div>
+          <img src="capas/capa5.jpg" alt="Capa música 5" />
+        </div>
+
+        <div class="music-card" onclick="abrirMusica(5)">
+          <div class="vinyl">
+            <div class="vinyl-center"></div>
+          </div>
+          <img src="capas/capa6.jpg" alt="Capa música 6" />
+        </div>
+      </div>
+
+      <div id="aba-extra" class="music-extra-wrap" hidden>
+        <div class="music-list music-list-extra">
+          <div class="music-card" onclick="abrirMusicaExtra(0)">
+            <div class="vinyl">
+              <div class="vinyl-center"></div>
+            </div>
+            <img src="capas/capa-extra1.jpg" alt="Capa música extra 1" />
+          </div>
+
+          <div class="music-card" onclick="abrirMusicaExtra(1)">
+            <div class="vinyl">
+              <div class="vinyl-center"></div>
+            </div>
+            <img src="capas/capa-extra2.jpg" alt="Capa música extra 2" />
+          </div>
+        </div>
+        <p class="extra-label">Lado B — Faixas Extras ✨</p>
+      </div>
+    </section>
+
+    <!-- OVERLAY DO PLAYER DE MÚSICA COM LETRA ESTILO STORIES -->
+    <div id="musicOverlay" onclick="fecharMusica()">
+      <div class="music-player" onclick="event.stopPropagation()">
+        <div class="big-vinyl">
+          <div id="bigDisc" class="big-disc">
+            <img id="playerImage" src="" alt="Capa da música" />
+            <div class="big-center"></div>
+          </div>
+        </div>
+
+        <h2 id="playerTitle"></h2>
+        <p id="playerText"></p>
+
+        <!-- CAIXA DA LETRA SINCRONIZADA -->
+        <div class="lyrics-box" id="lyricsBox">
+          <p id="lyricPrev" class="lyric-line prev"></p>
+          <p id="lyricCurrent" class="lyric-line current">♪ ♪ ♪</p>
+          <p id="lyricNext" class="lyric-line next"></p>
+        </div>
+
+        <button class="close-btn" type="button" onclick="fecharMusica()">
+          Fechar ✖
+        </button>
+      </div>
+    </div>
+
+    <!-- ÁUDIO DO PLAYER -->
+    <audio id="audio" preload="none"></audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
