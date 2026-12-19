@@ -506,11 +506,29 @@ function reproduzirFaixa(faixa) {
 }
 
 function abrirMusica(indice) {
-  reproduzirFaixa(catalogo.meses[indice]);
+  const faixa = catalogo.meses[indice];
+  const letras = letrasEmbutidas.meses?.[indice] || faixa?.letra || [];
+  const card = document.querySelectorAll("#aba-meses .music-card")[indice] || null;
+
+  document.querySelectorAll(".music-card.active").forEach((c) => {
+    c.classList.remove("active");
+  });
+  if (card) card.classList.add("active");
+
+  reproduzirFaixa(faixa, letras, card);
 }
 
 function abrirMusicaExtra(indice = 0) {
-  reproduzirFaixa(catalogo.extra[indice]);
+  const faixa = catalogo.extra[indice];
+  const letras = letrasEmbutidas.extra?.[indice] || faixa?.letra || [];
+  const card = document.querySelectorAll("#aba-extra .music-card")[indice] || null;
+
+  document.querySelectorAll(".music-card.active").forEach((c) => {
+    c.classList.remove("active");
+  });
+  if (card) card.classList.add("active");
+
+  reproduzirFaixa(faixa, letras, card);
 }
 
 function fecharMusica() {
@@ -519,12 +537,17 @@ function fecharMusica() {
     fadeInterval = null;
   }
 
+  document.querySelectorAll(".music-card.active").forEach((c) => {
+    c.classList.remove("active");
+  });
+
   musicOverlay.classList.remove("active");
   audio.pause();
   audio.currentTime = 0;
   faixaAtual = null;
   linhaAtualIndice = -1;
 }
+
 
 function mostrarAba(aba) {
   const abaMeses = document.getElementById("aba-meses");
