@@ -176,7 +176,7 @@ const catalogo = {
       musica: "musica4.mp3",
       titulo: "something about you 🌙",
       mensagem: "Mais um mês descobrindo o quanto eu gosto de você.",
-      letra: [],
+      letra: []
     },
     {
       capa: "capa5.jpg",
@@ -187,7 +187,7 @@ const catalogo = {
     },
     {
       capa: "capa6.jpg",
-      musica: "musicas/musica6.mp3",
+      musica: "musica6.mp3",
       titulo: "idiota 💍",
       mensagem: "Seis meses celebrando nós dois e tudo o que ainda vem.",
       letra: [],
@@ -198,10 +198,12 @@ const catalogo = {
       capa: "capa-extra1.jpg",
       musica: "musica-extra1.mp3",
       titulo: "Louise ✨",
-      mensagem: "Um espaço só pras ideias que não couberam no calendário.",
+             mensagem: "Um espaço só pras ideias que não couberam no calendário.",
       letra: [],
     },
-     {
+  ],
+};
+
 const musicas = catalogo.meses;
 
 const letrasEmbutidas = {
@@ -393,53 +395,49 @@ const letrasEmbutidas = {
       },
     ],
     [
-  { tempo: 7.98, texto: "Todo mundo tentou me alertar, eu agradeço" },
-  { tempo: 11.35, texto: "Mas eu já não estava aqui" },
-  { tempo: 14.94, texto: "Me perdi em nós e gostei mais de você" },
-  { tempo: 18.4, texto: "Do que você gostou de mim" },
-  { tempo: 21.19, texto: "E tudo certo" },
-  { tempo: 22.32, texto: "Porque as noites com você são boas" },
-  { tempo: 25.78, texto: "Enchendo a cara e falando mal das mesmas pessoas" },
-  { tempo: 29.55, texto: "Talvez você se vá antes que o sol levante, mas" },
-  { tempo: 35.72, texto: "Eu vou te amar como um idiota ama" },
-  { tempo: 39.41, texto: "Vou te pendurar num quadro bem do lado da minha cama" },
-  { tempo: 43.62, texto: "Eu espero enquanto você vive" },
-  { tempo: 46.99, texto: "Mas não esquece que a gente existe" },
-  { tempo: 50.37, texto: "Eu vou te beijar como um idiota beija" },
-  { tempo: 53.95, texto: "Vou me preparar pro dia em que você já não me queira" },
-  { tempo: 58.14, texto: "Mas enquanto você não se cansa" },
-  { tempo: 61.61, texto: "Eu vou te amar como um idiota ama" },
-  { tempo: 73.45, texto: "Conhecia todos os teus jeitos de trapaça" },
-  { tempo: 76.81, texto: "Infelizmente eu caí" },
-  { tempo: 80.49, texto: "Me perdi no centro dessa cara bonita" },
-  { tempo: 83.76, texto: "É tão difícil de sair" },
-  { tempo: 86.48, texto: "Mas tudo certo" },
-  { tempo: 87.94, texto: "Porque as noites com você são boas" },
-  { tempo: 90.88, texto: "Enchendo a cara e falando mal das mesmas pessoas" },
-  { tempo: 94.62, texto: "Talvez você se vá antes que o sol levante, mas" },
-  { tempo: 101.05, texto: "Eu vou te amar como um idiota ama" },
-  { tempo: 104.86, texto: "Vou te pendurar num quadro bem do lado da minha cama" },
-  { tempo: 108.91, texto: "Eu espero enquanto você vive" },
-  { tempo: 112.15, texto: "Mas não esquece que a gente existe" },
-  { tempo: 115.55, texto: "Eu vou te beijar como um idiota beija" },
-  { tempo: 119.33, texto: "Vou me preparar pro dia em que você já não me queira" },
-  { tempo: 123.48, texto: "Mas enquanto você não se cansa" },
-  { tempo: 126.94, texto: "Eu vou te amar como um idiota ama" },
-  { tempo: 131.39, texto: "Uh-uh-uh" },
-    { tempo: 135.12, texto: "Idiota" },
-  { tempo: 137.64, texto: "Se eu me ferir no processo, eu me resolvo, tudo certo" },
-  { tempo: 141.78, texto: "Em qualquer sombra eu descanso" },
-  { tempo: 145.55, texto: "A gente tem a dor parecida nessa vida" },
-  { tempo: 149.03, texto: "Por isso eu gosto tanto" },
-  { tempo: 154.33, texto: "Hey!" },
-  { tempo: 155.78, texto: "Eu vou te amar como um idiota (eu vou te amar)" },
-  { tempo: 162.35, texto: "Eu vou te amar como um idiota" },
-  { tempo: 169.35, texto: "Eu vou te amar como um idiota" },
+      { tempo: 7.98, texto: "Todo mundo tentou me alertar, eu agradeço" },
+      { tempo: 11.35, texto: "Mas eu já não estava aqui" },
+      { tempo: 14.94, texto: "Me perdi em nós e gostei mais de você" },
+      { tempo: 18.4, texto: "Do que você gostou de mim" },
+      { tempo: 21.19, texto: "E tudo certo" },
+      { tempo: 22.32, texto: "Porque as noites com você são boas" },
+      { tempo: 25.78, texto: "Enchendo a cara e falando mal das mesmas pessoas" },
+      { tempo: 29.55, texto: "Talvez você se vá antes que o sol levante, mas" },
+      { tempo: 35.72, texto: "Eu vou te amar como um idiota ama" },
+      { tempo: 39.41, texto: "Vou te pendurar num quadro bem do lado da minha cama" },
+      { tempo: 43.62, texto: "Eu espero enquanto você vive" },
+      { tempo: 46.99, texto: "Mas não esquece que a gente existe" },
+      { tempo: 50.37, texto: "Eu vou te beijar como um idiota beija" },
+      { tempo: 53.95, texto: "Vou me preparar pro dia em que você já não me queira" },
+      { tempo: 58.14, texto: "Mas enquanto você não se cansa" },
+      { tempo: 61.61, texto: "Eu vou te amar como um idiota ama" },
+      { tempo: 73.45, texto: "Conhecia todos os teus jeitos de trapaça" },
+      { tempo: 76.81, texto: "Infelizmente eu caí" },
+      { tempo: 80.49, texto: "Me perdi no centro dessa cara bonita" },
+      { tempo: 83.76, texto: "É tão difícil de sair" },
+      { tempo: 86.48, texto: "Mas tudo certo" },
+      { tempo: 87.94, texto: "Porque as noites com você são boas" },
+      { tempo: 90.88, texto: "Enchendo a cara e falando mal das mesmas pessoas" },
+      { tempo: 94.62, texto: "Talvez você se vá antes que o sol levante, mas" },
+      { tempo: 101.05, texto: "Eu vou te amar como um idiota ama" },
+      { tempo: 104.86, texto: "Vou te pendurar num quadro bem do lado da minha cama" },
+      { tempo: 108.91, texto: "Eu espero enquanto você vive" },
+      { tempo: 112.15, texto: "Mas não esquece que a gente existe" },
+      { tempo: 115.55, texto: "Eu vou te beijar como um idiota beija" },
+      { tempo: 119.33, texto: "Vou me preparar pro dia em que você já não me queira" },
+      { tempo: 123.48, texto: "Mas enquanto você não se cansa" },
+      { tempo: 126.94, texto: "Eu vou te amar como um idiota ama" },
+      { tempo: 131.39, texto: "Uh-uh-uh" },
+      { tempo: 135.12, texto: "Idiota" },
+      { tempo: 137.64, texto: "Se eu me ferir no processo, eu me resolvo, tudo certo" },
+      { tempo: 141.78, texto: "Em qualquer sombra eu descanso" },
+      { tempo: 145.55, texto: "A gente tem a dor parecida nessa vida" },
+      { tempo: 149.03, texto: "Por isso eu gosto tanto" },
+      { tempo: 154.33, texto: "Hey!" },
+      { tempo: 155.78, texto: "Eu vou te amar como um idiota ama" },
     ],
-[
-      ],
   ],
-  extra: [
+   extra: [
     [
       { tempo: 0.22, texto: "And, uh, there's a song there, that's, that's coming from, you know, from inside me" },
       { tempo: 23.33, texto: "Louise, she just wasn't thinking" },
@@ -477,128 +475,17 @@ const letrasEmbutidas = {
       { tempo: 163.82, texto: "Get it, get it done, and, uh" },
     ],
   ],
-
 };
-
-function aplicarLetras(dados) {
-  if (!dados) return;
-
-  const listaMeses = Array.isArray(dados) ? dados : dados.meses;
-  if (Array.isArray(listaMeses)) {
-    listaMeses.forEach((linhas, i) => {
-      if (catalogo.meses[i] && Array.isArray(linhas) && linhas.length > 0) {
-        catalogo.meses[i].letra = linhas;
-      }
-    });
-  }
-
-  if (!Array.isArray(dados) && Array.isArray(dados.extra)) {
-    const ehArrayDeListas = Array.isArray(dados.extra[0]);
-    if (ehArrayDeListas) {
-      dados.extra.forEach((linhas, i) => {
-        if (catalogo.extra[i] && Array.isArray(linhas) && linhas.length > 0) {
-          catalogo.extra[i].letra = linhas;
-        }
-      });
-    } else if (catalogo.extra[0] && dados.extra.length > 0) {
-      catalogo.extra[0].letra = dados.extra;
-    }
-  }
-}
-
-let letrasCarregadas = false;
-let promessaLetras = null;
-
-function carregarLetras() {
-  aplicarLetras(letrasEmbutidas);
-
-  if (letrasCarregadas) return Promise.resolve();
-  if (promessaLetras) return promessaLetras;
-
-  promessaLetras = fetch("letras.json", { cache: "no-store" })
-    .then((resp) => (resp.ok ? resp.json() : null))
-    .then((dados) => {
-      if (dados) {
-        aplicarLetras(dados);
-      }
-      letrasCarregadas = true;
-    })
-    .catch(() => {})
-    .finally(() => {
-      promessaLetras = null;
-    });
-
-  return promessaLetras;
-}
-
-carregarLetras();
-
-const musicOverlay = document.getElementById("musicOverlay");
-const audio = document.getElementById("audio");
-const lyricPrev = document.getElementById("lyricPrev");
-const lyricCurrent = document.getElementById("lyricCurrent");
-const lyricNext = document.getElementById("lyricNext");
-
-let fadeInterval = null;
-let faixaAtual = null;
-let linhaAtualIndice = -1;
-
-function atualizarLetra() {
-  if (!faixaAtual || !faixaAtual.letra || faixaAtual.letra.length === 0) return;
-
-  const tempoAtual = audio.currentTime;
-  const linhas = faixaAtual.letra;
-
-  let indiceEncontrado = 0;
-  for (let i = 0; i < linhas.length; i++) {
-    if (tempoAtual >= linhas[i].tempo) {
-      indiceEncontrado = i;
-    } else {
-      break;
-    }
-  }
-
-  if (indiceEncontrado !== linhaAtualIndice) {
-    linhaAtualIndice = indiceEncontrado;
-
-    lyricPrev.textContent =
-      indiceEncontrado > 0 ? linhas[indiceEncontrado - 1].texto : "";
-
-    lyricCurrent.style.animation = "none";
-    void lyricCurrent.offsetWidth;
-    lyricCurrent.style.animation = "";
-    lyricCurrent.textContent = linhas[indiceEncontrado].texto;
-
-    lyricNext.textContent =
-      indiceEncontrado < linhas.length - 1
-        ? linhas[indiceEncontrado + 1].texto
-        : "";
-  }
-}
-
-audio.addEventListener("timeupdate", atualizarLetra);
-
-async function reproduzirFaixa(faixa) {
+function reproduzirFaixa(faixa) {
   if (!faixa) return;
-  await carregarLetras();
-
-  faixaAtual = faixa;
-  linhaAtualIndice = -1;
 
   if (fadeInterval) {
     clearInterval(fadeInterval);
     fadeInterval = null;
   }
 
-  document.getElementById("playerImage").src = faixa.capa;
-  document.getElementById("playerTitle").textContent = faixa.titulo;
-  document.getElementById("playerText").textContent = faixa.mensagem;
-
-  lyricPrev.textContent = "";
-  lyricCurrent.textContent = "♪ ♪ ♪";
-  lyricNext.textContent = faixa.letra[0] ? faixa.letra[0].texto : "";
-
-  musicOverlay.classList.add("active");
+  faixaAtual = faixa;
+  linhaAtualIndice = -1;
 
   audio.pause();
   audio.currentTime = 0;
