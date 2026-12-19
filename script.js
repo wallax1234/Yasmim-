@@ -150,42 +150,42 @@ function closePhoto(e) {
 const catalogo = {
   meses: [
     {
-      capa: "capas/capa1.jpg",
-      musica: "musicas/musica1.mp3",
+      capa: "capa1.jpg",
+      musica: "musica1.mp3",
       titulo: "See You Again - Tyler, The Creator 🌻",
       mensagem: "Porque toda vez que fecho os olhos, é você que eu vejo ❤️",
       letra: [],
     },
     {
-      capa: "capas/capa2.jpg",
-      musica: "musicas/musica2.mp3",
+      capa: "capa2.jpg",
+      musica: "musica2.mp3",
       titulo: "Join Me in Death - HIM ✨",
       mensagem: "Uma lembrança especial do segundo mês ao seu lado.",
       letra: [],
     },
     {
-      capa: "capas/capa3.jpg",
-      musica: "musicas/musica3.mp3",
+      capa: "capa3.jpg",
+      musica: "musica3.mp3",
       titulo: "Quando bate aquela saudade",
       mensagem: "Cada música guarda um pedacinho da nossa história.",
       letra: [],
     },
     {
-      capa: "capas/capa4.jpg",
-      musica: "musicas/musica4.mp3",
+      capa: "capa4.jpg",
+      musica: "musica4.mp3",
       titulo: "something about you 🌙",
       mensagem: "Mais um mês descobrindo o quanto eu gosto de você.",
       letra: [],
     },
     {
-      capa: "capas/capa5.jpg",
-      musica: "musicas/musica5.mp3",
+      capa: "capa5.jpg",
+      musica: "musica5.mp3",
       titulo: "life goes on 🎶",
       mensagem: "Quase chegando lá e cada dia ficando ainda melhor.",
       letra: [],
     },
     {
-      capa: "capas/capa6.jpg",
+      capa: "capa6.jpg",
       musica: "musicas/musica6.mp3",
       titulo: "idiota 💍",
       mensagem: "Seis meses celebrando nós dois e tudo o que ainda vem.",
@@ -194,22 +194,13 @@ const catalogo = {
   ],
   extra: [
     {
-      capa: "capas/capa-extra1.jpg",
-      musica: "musicas/musica-extra1.mp3",
+      capa: "capa-extra1.jpg",
+      musica: "musica-extra1.mp3",
       titulo: "Louise ✨",
       mensagem: "Um espaço só pras ideias que não couberam no calendário.",
       letra: [],
     },
-    {
-      capa: "capas/capa-extra2.jpg",
-      musica: "musicas/musica-extra2.mp3",
-      titulo: "Lado B #2 🌙",
-      mensagem: "Mais uma faixa bônus pra guardar com a gente.",
-      letra: [],
-    },
-  ],
-};
-
+     {
 const musicas = catalogo.meses;
 
 const letrasEmbutidas = {
