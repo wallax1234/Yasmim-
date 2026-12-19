@@ -43,6 +43,7 @@ function iniciarFrases() {
   });
 }
 
+
 iniciarFrases();
 
 function criarEstrela() {
