@@ -493,7 +493,7 @@ body.locked {
 }
 
 .music-card:hover .vinyl,
-.music-card:active .vinyl {
+.music-card.active .vinyl {
   transform: translateX(44px);
 }
 
@@ -590,59 +590,6 @@ body.locked {
   font-size: 13px;
   color: #bdbdbd;
   margin-bottom: 18px;
-}
-
-/* =====================================
-   LETRA SINCRONIZADA (ESTILO STORIES)
-===================================== */
-
-.lyrics-box {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 79, 135, 0.22);
-  border-radius: 20px;
-  padding: 18px 16px;
-  min-height: 135px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  overflow: hidden;
-}
-
-.lyric-line {
-  transition: all 0.35s ease;
-  line-height: 1.35;
-}
-
-.lyric-line.prev {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.38);
-  transform: translateY(-2px);
-}
-
-.lyric-line.current {
-  font-size: 18px;
-  font-weight: 700;
-  color: #ffffff;
-  text-shadow: 0 0 18px rgba(255, 79, 135, 0.55);
-  animation: subirLetra 0.35s ease;
-}
-
-.lyric-line.next {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.3);
-  transform: translateY(2px);
-}
-
-@keyframes subirLetra {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
 }
 
 /* =====================================
